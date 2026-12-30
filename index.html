@@ -11,7 +11,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#9fb0c4;color:#f4f6f8;
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}
 canvas.drag{cursor:grabbing}
 h1{position:fixed;left:24px;top:18px;margin:0;font:600 clamp(24px,3.4vw,40px)/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:#1c2731;text-shadow:0 0 14px #dbe6f2,0 0 4px #dbe6f2;pointer-events:none}
-#hint{position:fixed;left:25px;top:calc(26px + clamp(24px,3.4vw,40px));margin:0;color:#1c2731;font-size:14px;text-shadow:0 0 8px #dbe6f2,0 0 3px #dbe6f2;transition:opacity 1s;pointer-events:none}
+#date,#hint{position:fixed;left:25px;margin:0;color:#1c2731;font-size:14px;text-shadow:0 0 8px #dbe6f2,0 0 3px #dbe6f2;pointer-events:none}
+#date{top:calc(26px + clamp(24px,3.4vw,40px))}
+#hint{top:calc(50px + clamp(24px,3.4vw,40px));transition:opacity 1s}
 button,select{font:inherit;font-size:15px;color:inherit;min-height:44px;border:0;border-radius:6px;background:none;padding:0 14px;cursor:pointer;white-space:nowrap}
 select{font-size:16px;background:#2b3741}
 button:hover{background:#ffffff1f}
@@ -32,10 +34,11 @@ button[aria-pressed=true]{background:#e9eef2;color:#17212a}
 #pad{position:fixed;left:18px;bottom:84px;width:120px;height:120px;border-radius:50%;background:#17212a66;touch-action:none;display:none}
 #pad i{position:absolute;left:38px;top:38px;width:44px;height:44px;border-radius:50%;background:#e9eef2cc}
 @media(pointer:coarse){#pad{display:block}}
-@media(max-width:720px){#perf{top:auto;bottom:76px;right:10px;width:190px;padding:10px}#perf dl,#perf>canvas{display:none}h1{left:16px}#hint{left:17px;right:16px}}
+@media(max-width:720px){#perf{top:auto;bottom:76px;right:10px;width:190px;padding:10px}#perf dl,#perf>canvas{display:none}h1{left:16px}#date,#hint{left:17px;right:16px}}
 </style></head><body>
 <canvas id="c" tabindex="0" aria-label="橋の3Dシーン"></canvas>
 <h1>タウシュベツ川橋梁</h1>
+<p id="date"><time datetime="2026-06-27">2026年6月27日</time>撮影の写真から再現</p>
 <p id="hint">ドラッグで見回す・WASDで移動・Shiftで速く・ホイールで前後</p>
 <aside id="perf"><b id="fps">–</b> fps
 <canvas id="graph" width="444" height="72"></canvas>
